@@ -48,17 +48,23 @@ const translations = {
         'exp.orgs': 'Organisasi dan kepemimpinan',
         'exp0.tag': 'Freelance',
         'exp0.date': 'Feb 2026 - Sekarang',
-        'exp0.b1': 'Floxx (aplikasi manajemen peternakan): mengoptimalkan performa backend dengan Redis, melakukan debugging, serta membantu mengembangkan mekanisme sinkronisasi data untuk mode offline.',
-        'exp0.b2': 'Membuat unit test dengan Vitest dan melakukan functional testing dengan Katalon untuk menjaga stabilitas rilis Floxx.',
-        'exp0.b3': 'VMS ONE (visitor management system): membangun dan memelihara platform dengan Nuxt.js dan NestJS, serta menerapkan AI-Driven Development Lifecycle (AI-DLC) dalam proses pengembangannya.',
-        'exp0.b4': 'Mengimplementasikan CI/CD dengan Jenkins dan Docker untuk otomatisasi build dan deployment.',
+        'exp.duties': 'Tugas',
+        'exp.projects': 'Proyek',
+        'exp0.r1': 'Mengoptimalkan performa backend dengan Redis dan melakukan debugging di seluruh aplikasi.',
+        'exp0.r2': 'Membuat unit test dengan Vitest dan melakukan functional testing dengan Katalon untuk menjaga stabilitas rilis.',
+        'exp0.r3': 'Mengimplementasikan CI/CD dengan Jenkins dan Docker untuk otomatisasi build dan deployment.',
+        'exp0.r4': 'Menerapkan AI-Driven Development Lifecycle (AI-DLC) dalam pengembangan sehari-hari.',
+        'exp0.p1': 'Visitor management system. Membangun dan memelihara platform dengan Nuxt.js dan NestJS.',
+        'exp0.p2': 'Aplikasi manajemen peternakan. Optimasi performa dengan Redis, sinkronisasi data mode offline, dan pengujian rilis.',
         'exp5.tag': 'Magang',
         'exp5.date': 'Feb 2025 - Feb 2026',
-        'exp5.b1': 'BCA Host-to-Host (H2H) Integration: membangun dashboard monitoring keuangan internal dengan Oracle APEX, didukung query SQL dan blok PL/SQL kompleks untuk mengambil, menyaring, dan mengolah data transaksi dari Oracle Database.',
-        'exp5.b2': 'Membuat laporan rekonsiliasi otomatis untuk tim finance, mengurangi pekerjaan rekonsiliasi manual.',
-        'exp5.b3': 'Japfa for Kids (platform edukasi CSR): merancang ERD dan skema database PostgreSQL, serta membangun RESTful API dengan Python (Flask) yang mendukung sinkronisasi offline agar data tetap konsisten saat perangkat kembali online.',
-        'exp5.b4': 'Mengoptimalkan performa database agar mendukung aktivitas pengguna yang terus bertambah dan pengambilan data yang efisien.',
-        'exp5.b5': 'Floxx (aplikasi manajemen peternakan): membangun layanan backend modular dengan Node.js dan PostgreSQL, serta menguji dan men-debug API dengan Postman untuk mengurangi bug yang lolos ke production.',
+        'exp5.r1': 'Menulis query SQL dan blok PL/SQL kompleks untuk mengambil, menyaring, dan mengolah data transaksi dari Oracle Database.',
+        'exp5.r2': 'Merancang ERD dan skema database PostgreSQL, serta mengoptimalkan performa database untuk pengguna yang terus bertambah.',
+        'exp5.r3': 'Membangun RESTful API dan layanan backend modular dengan Python (Flask) dan Node.js.',
+        'exp5.r4': 'Menguji dan men-debug API dengan Postman untuk mengurangi bug yang lolos ke production.',
+        'exp5.p1': 'Dashboard monitoring keuangan di Oracle APEX dengan laporan rekonsiliasi otomatis untuk tim finance.',
+        'exp5.p2': 'Platform edukasi CSR. ERD, skema PostgreSQL, dan API Flask dengan sinkronisasi offline.',
+        'exp5.p3': 'Aplikasi manajemen peternakan. Layanan backend modular dengan Node.js dan PostgreSQL.',
         'exp1.desc': 'Sebagai Freshmen Leader, bertanggung jawab membimbing dan mendampingi mahasiswa baru dalam orientasi kampus selama satu pekan.',
         'exp2.desc': 'Membantu mahasiswa baru memahami sistem akademik dan menjadi partner mereka selama satu tahun.',
         'exp3.desc': 'Memimpin UKM Binus Badminton regional Bekasi dan mengoordinasi seluruh kegiatan regional. Menjadi penanggung jawab Binus Badminton Cup 2024 (turnamen tingkat nasional), ketua acara ulang tahun UKM 2024 dan kompetisi internal anggota, serta mengorganisir studi banding dengan Universitas Esa Unggul Bekasi.',
@@ -393,6 +399,16 @@ form.addEventListener('input', (event) => {
     event.target.classList.remove('is-invalid');
 });
 
+document.querySelectorAll('.t-proj').forEach((link) => {
+    link.addEventListener('click', () => {
+        const target = document.querySelector(link.getAttribute('href'));
+        const showAll = document.querySelector('.chip[data-filter="all"]');
+        if (target && target.hidden && showAll) {
+            showAll.click();
+        }
+    });
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const term = document.getElementById('term');
@@ -454,7 +470,6 @@ if (timeline) {
 }
 
 const cmdk = document.getElementById('cmdk');
-const cmdkBtn = document.getElementById('cmdk-btn');
 const cmdkItems = [...document.querySelectorAll('#cmdk-list [role="option"]')];
 const cmdkEmpty = document.getElementById('cmdk-empty');
 const cmdkStatus = document.getElementById('cmdk-status');
@@ -540,11 +555,6 @@ function runCommand(item) {
     }
 }
 
-if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-    cmdkBtn.querySelector('kbd').textContent = '\u2318K';
-}
-
-cmdkBtn.addEventListener('click', openCmdk);
 cmdkInput.addEventListener('input', filterCommands);
 
 cmdkInput.addEventListener('keydown', (event) => {
