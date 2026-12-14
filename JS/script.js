@@ -1,4 +1,3 @@
-const FORM_ENDPOINT = '';
 const CONTACT_EMAIL = 'khalidfr87@gmail.com';
 
 const translations = {
@@ -10,18 +9,15 @@ const translations = {
         'nav.projects': 'Proyek',
         'nav.education': 'Pendidikan',
         'nav.blog': 'Blog',
-        'nav.contact': 'Kontak',
         'hero.hello': 'Halo, saya',
         'hero.role': 'Fullstack Developer dan lulusan Software Engineering Binus University',
-        'hero.lead': 'Freelance Fullstack Developer di PT JAPFA Comfeed Indonesia Tbk, setelah satu tahun sebagai Web Developer Intern. Saya membangun layanan backend, RESTful API, dan dashboard internal.',
+        'hero.lead': 'Saya membangun layanan backend, RESTful API, dan dashboard internal, dari desain database hingga deployment.',
         'hero.cv': 'Unduh CV',
         'hero.contact': 'Hubungi saya',
         'hero.now': 'Saat ini',
         'hero.based': 'Berbasis di Indonesia',
         'hero.nowWork': 'Mengerjakan VMS ONE dan Floxx',
         'hero.json': 'Buka JSON mentah',
-        'hero.stack': 'Stack harian',
-        'cmdk.open': 'Buka menu perintah',
         'cmdk.input': 'Ketik perintah',
         'cmdk.email': 'Salin alamat email',
         'cmdk.theme': 'Ganti tema',
@@ -30,8 +26,8 @@ const translations = {
         'cmdk.copied': 'Email disalin ke clipboard.',
         'about.eyebrow': 'Kenali lebih jauh',
         'about.title': 'Tentang saya',
-        'about.p1': 'Saya lulusan Ilmu Komputer (Software Engineering) Binus University dengan IPK 3,48 dan hampir dua tahun di PT JAPFA Comfeed Indonesia Tbk, dari Web Developer Intern hingga kini freelance fullstack developer.',
-        'about.p2': 'Saya membangun dashboard keuangan internal dengan Oracle APEX dan PL/SQL, RESTful API dengan Python (Flask), serta layanan backend dengan Node.js dan PostgreSQL. Saya juga memiliki pengalaman memimpin organisasi mahasiswa dan meraih juara 3 kompetisi UI/UX internasional.',
+        'about.p1': 'Saya bergabung dengan PT JAPFA Comfeed Indonesia Tbk sebagai Web Developer Intern pada 2025 dan berlanjut sebagai freelance fullstack developer sambil menyelesaikan studi Software Engineering di Binus University.',
+        'about.p2': 'Pekerjaan saya mencakup sistem keuangan, edukasi, peternakan, dan manajemen pengunjung, mulai dari desain database dan API hingga pengujian dan CI/CD.',
         'about.years': 'Tahun di JAPFA',
         'about.projects': 'Proyek profesional',
         'about.gpa': 'IPK',
@@ -54,18 +50,13 @@ const translations = {
         'exp0.r2': 'Membuat unit test dengan Vitest dan melakukan functional testing dengan Katalon untuk menjaga stabilitas rilis.',
         'exp0.r3': 'Mengimplementasikan CI/CD dengan Jenkins dan Docker untuk otomatisasi build dan deployment.',
         'exp0.r4': 'Menerapkan AI-Driven Development Lifecycle (AI-DLC) dalam pengembangan sehari-hari.',
-        'exp0.p1': 'Sistem manajemen pengunjung untuk mencatat dan mengelola tamu.',
-        'exp0.p2': 'Aplikasi manajemen peternakan dengan mode offline yang tersinkron saat perangkat kembali online.',
         'exp5.tag': 'Magang',
         'exp5.date': 'Feb 2025 - Feb 2026',
         'exp5.r1': 'Menulis query SQL dan blok PL/SQL kompleks untuk mengambil, menyaring, dan mengolah data transaksi dari Oracle Database.',
         'exp5.r2': 'Merancang ERD dan skema database PostgreSQL, serta mengoptimalkan performa database untuk pengguna yang terus bertambah.',
         'exp5.r3': 'Membangun RESTful API dan layanan backend modular dengan Python (Flask) dan Node.js.',
         'exp5.r4': 'Menguji dan men-debug API dengan Postman untuk mengurangi bug yang lolos ke production.',
-        'exp5.p1': 'Dashboard internal untuk memantau transaksi BCA Host-to-Host dan rekonsiliasi.',
-        'exp5.p2': 'Platform edukasi CSR yang tetap bisa dipakai offline dan tersinkron saat kembali online.',
-        'exp5.p3': 'Aplikasi manajemen peternakan dengan mode offline yang tersinkron saat perangkat kembali online.',
-        'exp1.desc': 'Sebagai Freshmen Leader, bertanggung jawab membimbing dan mendampingi mahasiswa baru dalam orientasi kampus selama satu pekan.',
+        'exp1.desc': 'Membimbing dan mendampingi mahasiswa baru selama satu pekan orientasi kampus.',
         'exp2.desc': 'Membantu mahasiswa baru memahami sistem akademik dan menjadi partner mereka selama satu tahun.',
         'exp3.desc': 'Memimpin UKM Binus Badminton regional Bekasi dan mengoordinasi seluruh kegiatan regional. Menjadi penanggung jawab Binus Badminton Cup 2024 (turnamen tingkat nasional), ketua acara ulang tahun UKM 2024 dan kompetisi internal anggota, serta mengorganisir studi banding dengan Universitas Esa Unggul Bekasi.',
         'exp4.desc': 'Meraih juara 3 lomba UI/UX internasional yang diselenggarakan Binus, dengan peran merancang UI/UX dan membangun sistem.',
@@ -79,16 +70,16 @@ const translations = {
         'filter.design': 'UI/UX',
         'filter.network': 'Jaringan',
         'wp1.date': 'Feb 2025 - Sekarang',
-        'wp1.desc': 'Aplikasi manajemen peternakan dengan mode offline yang menyinkronkan data saat perangkat kembali online, berjalan di atas layanan Node.js dengan PostgreSQL dan cache Redis.',
+        'wp1.desc': 'Aplikasi manajemen peternakan dengan mode offline yang menyinkronkan data saat perangkat kembali online.',
         'wp2.date': 'Feb 2026 - Sekarang',
-        'wp2.desc': 'Sistem manajemen pengunjung untuk mencatat dan mengelola tamu, berupa aplikasi web Nuxt.js dengan backend NestJS yang dirilis lewat pipeline Jenkins dan Docker.',
-        'wp3.desc': 'Dashboard keuangan internal yang memantau transaksi BCA Host-to-Host dari Oracle Database dan menghasilkan laporan rekonsiliasi otomatis untuk tim finance.',
-        'wp4.desc': 'Platform edukasi CSR JAPFA untuk anak-anak, didukung REST API Flask dan PostgreSQL, yang menjaga data tetap konsisten saat perangkat kembali online.',
+        'wp2.desc': 'Sistem manajemen pengunjung untuk mencatat dan mengelola tamu.',
+        'wp3.desc': 'Dashboard keuangan internal yang memantau transaksi BCA Host-to-Host dan menghasilkan laporan rekonsiliasi otomatis untuk tim finance.',
+        'wp4.desc': 'Platform edukasi CSR JAPFA untuk anak-anak yang menjaga data tetap konsisten saat perangkat kembali online.',
         'p1.desc': 'Platform belajar online untuk siswa SD hingga SMA dan persiapan UTBK, dengan video pelajaran, latihan soal, dan pelacak progres.',
         'p2.desc': 'Website yang memudahkan berbagi sumber daya dan bantuan, mendorong kolaborasi dan saling mendukung di masyarakat.',
         'p3.desc': 'Platform untuk memantau dan mengelola sumber daya air demi penggunaan yang berkelanjutan.',
-        'p4.desc': 'Video tutorial cara menginstal VMware Workstation dan memasang Debian Linux di dalamnya.',
-        'p5.desc': 'Desain sistem untuk karya lomba UI/UX, didokumentasikan dengan use case diagram dan activity diagram.',
+        'p4.desc': 'Video langkah demi langkah, termasuk memasang Linux sebagai guest OS.',
+        'p5.desc': 'Use case diagram dan activity diagram yang memetakan fitur dan alur aplikasi.',
         'proj.view': 'Lihat proyek',
         'edu.eyebrow': 'Latar belakang',
         'edu.title': 'Pendidikan dan prestasi',
@@ -107,35 +98,9 @@ const translations = {
         'b3.desc': 'Pembahasan kali ini adalah cara menginstal Proxmox di VMware dan membangun VPS.',
         'b4.desc': 'Hosting adalah jasa penyewaan server internet untuk keperluan website dan email.',
         'blog.read': 'Baca selengkapnya',
-        'contact.eyebrow': 'Mari berbincang',
-        'contact.title': 'Kontak',
-        'contact.sub': 'Punya proyek, peluang, atau sekadar pertanyaan? Kirim pesan kepada saya.',
-        'contact.info': 'Informasi kontak',
-        'contact.follow': 'Ikuti saya',
-        'form.name': 'Nama',
-        'form.email': 'Email',
-        'form.message': 'Pesan',
-        'form.send': 'Kirim pesan',
         'footer.rights': 'Hak cipta dilindungi.',
         'footer.top': 'Kembali ke atas',
         'dialog.close': 'Tutup'
-    }
-};
-
-const statusText = {
-    en: {
-        invalid: 'Please fill in all fields with a valid email.',
-        sending: 'Sending...',
-        sent: 'Thanks! Your message has been sent.',
-        failed: 'Something went wrong. Please try again or email me directly.',
-        mail: 'Opening your email app...'
-    },
-    id: {
-        invalid: 'Mohon isi semua kolom dengan email yang valid.',
-        sending: 'Mengirim...',
-        sent: 'Terima kasih! Pesan kamu sudah terkirim.',
-        failed: 'Terjadi kesalahan. Coba lagi atau kirim email langsung.',
-        mail: 'Membuka aplikasi email...'
     }
 };
 
@@ -342,61 +307,6 @@ dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
         dialog.close();
     }
-});
-
-const form = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-
-function setStatus(key, type) {
-    formStatus.textContent = statusText[currentLang][key];
-    formStatus.className = 'form-status' + (type ? ' ' + type : '');
-}
-
-form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const fields = form.querySelectorAll('input, textarea');
-    let valid = true;
-    fields.forEach((field) => {
-        const ok = field.value.trim() !== '' && field.validity.valid;
-        field.classList.toggle('is-invalid', !ok);
-        valid = valid && ok;
-    });
-
-    if (!valid) {
-        setStatus('invalid', 'error');
-        return;
-    }
-
-    const data = new FormData(form);
-
-    if (!FORM_ENDPOINT) {
-        const subject = encodeURIComponent('Portfolio message from ' + data.get('name'));
-        const body = encodeURIComponent(data.get('message') + '\n\n' + data.get('name') + '\n' + data.get('email'));
-        setStatus('mail');
-        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
-        return;
-    }
-
-    setStatus('sending');
-    try {
-        const response = await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            body: data,
-            headers: { Accept: 'application/json' }
-        });
-        if (!response.ok) {
-            throw new Error('Request failed');
-        }
-        form.reset();
-        setStatus('sent', 'ok');
-    } catch (e) {
-        setStatus('failed', 'error');
-    }
-});
-
-form.addEventListener('input', (event) => {
-    event.target.classList.remove('is-invalid');
 });
 
 document.querySelectorAll('.t-proj').forEach((link) => {

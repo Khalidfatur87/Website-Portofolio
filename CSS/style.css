@@ -269,7 +269,7 @@ ol {
     grid-template-areas:
         "intro intro intro photo"
         "intro intro intro now"
-        "term term stack stack";
+        "term term term term";
     gap: 1rem;
 }
 
@@ -341,13 +341,6 @@ ol {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-}
-
-.b-stack {
-    grid-area: stack;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 }
 
 .tile-label {
@@ -514,16 +507,6 @@ ol {
 
 .term-link:hover {
     text-decoration: underline;
-}
-
-.b-stack .hero-stack {
-    margin-top: 0;
-}
-
-.b-stack .tech-list li {
-    padding: 0.3rem 0.7rem;
-    background: var(--surface-2);
-    font-size: 0.82rem;
 }
 
 .eyebrow {
@@ -808,14 +791,14 @@ main {
 }
 
 .t-projects {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.6rem;
 }
 
 .t-proj {
-    display: grid;
-    gap: 0.15rem;
-    padding: 0.75rem 0.9rem;
+    display: inline-flex;
+    padding: 0.55rem 0.9rem;
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: 10px;
@@ -839,16 +822,6 @@ main {
     color: var(--accent-text);
 }
 
-.t-proj span {
-    color: var(--muted);
-    font-size: 0.86rem;
-    line-height: 1.5;
-}
-
-.pcard-feature {
-    scroll-margin-top: 90px;
-}
-
 .pcard:target {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--glow), var(--shadow);
@@ -857,10 +830,6 @@ main {
 .highlight {
     color: var(--accent-text);
     font-weight: 600;
-}
-
-.hero-stack {
-    margin-top: 1.25rem;
 }
 
 .tech-list {
@@ -888,8 +857,7 @@ main {
     margin-top: 0.5rem;
 }
 
-.card-body .tech-list li,
-.t-item .tech-list li {
+.card-body .tech-list li {
     background: var(--surface-2);
 }
 
@@ -953,6 +921,7 @@ main {
 
 .pcard-feature {
     grid-column: span 3;
+    scroll-margin-top: 90px;
     gap: 0.6rem;
     padding: 1.75rem;
     background:
@@ -1012,30 +981,6 @@ main {
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.75rem;
-}
-
-.pcard-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--border);
-}
-
-.pcard-stack li {
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
-    background: var(--surface-2);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-}
-
-.pcard-stack li::before {
-    content: "#";
-    margin-right: 0.15rem;
-    color: var(--accent-text);
 }
 
 .pcard-shot {
@@ -1225,7 +1170,7 @@ main {
 }
 
 .card-grid.two {
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .card {
@@ -1347,12 +1292,6 @@ main {
     color: var(--accent-ink);
 }
 
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-}
-
 .panel {
     padding: 1.75rem;
     border: 1px solid var(--border);
@@ -1360,132 +1299,67 @@ main {
     background: var(--surface);
 }
 
-.contact-list {
+.site-footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.9rem;
+    scroll-margin-top: 68px;
+}
+
+.footer-inner {
     display: grid;
-    gap: 0.9rem;
-    margin-bottom: 2rem;
+    gap: 1.25rem;
+    padding-block: 2rem 1.75rem;
 }
 
-.contact-list li {
+.footer-links {
     display: flex;
-    align-items: center;
-    gap: 0.8rem;
-}
-
-.contact-list img,
-.social-list img {
-    flex: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.contact-list a {
-    text-decoration-color: var(--border);
-    text-underline-offset: 4px;
-}
-
-.contact-list a:hover {
-    color: var(--accent-text);
-}
-
-.social-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-}
-
-.social-list a {
-    display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 0.6rem;
-    padding: 0.6rem 0.8rem;
+}
+
+.footer-links a,
+.footer-links span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem 0.45rem 0.5rem;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    font-size: 0.92rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.88rem;
     font-weight: 500;
     text-decoration: none;
     transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.social-list a:hover {
+.footer-links a:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
 }
 
-.form {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
+.footer-links img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #24292f;
+    object-fit: cover;
 }
 
-.form label {
-    display: grid;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.form input,
-.form textarea {
-    width: 100%;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg);
-    color: var(--text);
-    font: inherit;
-    resize: vertical;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.form input:focus,
-.form textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--glow);
-}
-
-.form input.is-invalid,
-.form textarea.is-invalid {
-    border-color: #ef4444;
-}
-
-.form-status {
-    min-height: 1.4em;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.form-status.ok {
-    color: var(--accent-text);
-}
-
-.form-status.error {
-    color: #ef4444;
-}
-
-.site-footer {
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.footer-inner {
+.footer-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-block: 1.75rem;
 }
 
-.footer-inner a {
+.footer-meta a {
     text-decoration: none;
 }
 
-.footer-inner a:hover {
+.footer-meta a:hover {
     color: var(--accent-text);
 }
 
@@ -1653,8 +1527,7 @@ main {
         grid-template-areas:
             "intro intro"
             "photo now"
-            "term term"
-            "stack stack";
+            "term term";
     }
 
     .b-photo {
@@ -1678,8 +1551,7 @@ main {
         gap: 1.25rem;
     }
 
-    .skills-grid,
-    .contact-grid {
+    .skills-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
@@ -1753,9 +1625,6 @@ main {
         grid-template-columns: 1fr;
     }
 
-    .social-list {
-        grid-template-columns: 1fr;
-    }
 
     .stats {
         gap: 0.6rem;
