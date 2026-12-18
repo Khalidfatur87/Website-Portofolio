@@ -5,16 +5,16 @@
     --border: #dfe4ea;
     --text: #0f1720;
     --muted: #55616e;
-    --accent: #047857;
-    --accent-text: #047857;
+    --accent: #b45309;
+    --accent-text: #b45309;
     --accent-ink: #ffffff;
-    --glow: rgba(4, 120, 87, 0.14);
+    --glow: rgba(217, 119, 6, 0.16);
     --shadow: 0 10px 30px rgba(15, 23, 32, 0.08);
     --radius: 16px;
     --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     --display: "Space Grotesk", "Inter", system-ui, sans-serif;
-    --accent-2: #0284c7;
+    --accent-2: #e11d48;
     --term-bg: #0d1117;
     --term-text: #c9d1d9;
     color-scheme: light;
@@ -27,12 +27,12 @@
     --border: #243040;
     --text: #e6edf3;
     --muted: #9aa7b4;
-    --accent: #34d399;
-    --accent-text: #34d399;
-    --accent-ink: #04210f;
-    --glow: rgba(52, 211, 153, 0.16);
+    --accent: #fbbf24;
+    --accent-text: #fbbf24;
+    --accent-ink: #2a1600;
+    --glow: rgba(251, 191, 36, 0.16);
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --accent-2: #38bdf8;
+    --accent-2: #fb7185;
     --term-bg: #080b10;
     color-scheme: dark;
 }
@@ -462,7 +462,7 @@ ol {
     height: 1.1em;
     margin-left: 1px;
     vertical-align: text-bottom;
-    background: #34d399;
+    background: #fbbf24;
     animation: caret 1s steps(1) infinite;
 }
 
@@ -473,7 +473,7 @@ ol {
 }
 
 .t-prompt {
-    color: #34d399;
+    color: #fbbf24;
 }
 
 .t-key {
@@ -495,7 +495,7 @@ ol {
 .term-link {
     align-self: flex-end;
     margin: 0 1rem 0.8rem;
-    color: #34d399;
+    color: #fbbf24;
     font-family: var(--mono);
     font-size: 0.75rem;
     text-decoration: none;
@@ -945,7 +945,7 @@ main {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--accent), #38bdf8);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: var(--accent-ink);
     box-shadow: 0 8px 24px var(--glow);
     transition: transform 0.4s ease;
