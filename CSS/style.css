@@ -983,6 +983,96 @@ main {
     font-size: 0.75rem;
 }
 
+.pcard-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+}
+
+.pcard-role,
+.pcard-nda {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+.pcard-role {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.pcard-nda {
+    color: var(--muted);
+    cursor: help;
+}
+
+.pcard-label {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.pcard-contrib {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.pcard-contrib li {
+    position: relative;
+    padding-left: 1.3rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.pcard-contrib li::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0.15rem;
+    width: 0.5rem;
+    height: 0.3rem;
+    border-bottom: 2px solid var(--accent);
+    border-left: 2px solid var(--accent);
+    rotate: -45deg;
+}
+
+.pcard-outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.pcard-outcome-k {
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
 .pcard-shot {
     grid-column: span 2;
 }
@@ -1117,7 +1207,7 @@ main {
 }
 
 .flow-fig {
-    margin-top: 0.5rem;
+    margin: 0 0 0.4rem;
 }
 
 .flow {
