@@ -1012,6 +1012,36 @@ main {
     transform: translateY(-8px);
 }
 
+.pcard-thumb.is-mockup {
+    background:
+        radial-gradient(70% 60% at 50% 60%, var(--glow), transparent 70%),
+        var(--surface-2);
+}
+
+.pcard-thumb.is-mockup img {
+    position: absolute;
+    top: 2.5rem;
+    left: 0.9rem;
+    width: calc(100% - 1.8rem);
+    height: calc(100% - 3.2rem);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    object-fit: contain;
+    object-position: center;
+    box-shadow: none;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
+}
+
+.pcard-shot:hover .pcard-thumb.is-mockup img {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.pcard-thumb.is-mockup::after {
+    display: none;
+}
+
 .pcard-thumb::after {
     content: "";
     position: absolute;
