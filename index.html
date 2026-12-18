@@ -48,7 +48,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="CSS/style.css">
     <script>
         (function () {
@@ -103,8 +103,9 @@
 
     <main id="main">
         <section class="hero container" id="home">
-            <div class="bento">
-                <div class="tile b-intro">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <p class="now-line"><span class="pulse" aria-hidden="true"></span><span><span data-i18n="hero.now">Currently</span>: Freelance Fullstack Developer<span class="now-org"> · PT JAPFA Comfeed Indonesia Tbk</span></span></p>
                     <p class="eyebrow" data-i18n="hero.hello">Hello, I'm</p>
                     <h1>Khalid Fatur <span class="grad">Rahman</span></h1>
                     <p class="role" data-i18n="hero.role">Fullstack Developer and Software Engineering graduate from Binus University</p>
@@ -117,32 +118,9 @@
                     </div>
                 </div>
 
-                <div class="tile b-photo">
+                <div class="hero-photo">
                     <img src="ASSET/foto/foto.webp" width="435" height="573" fetchpriority="high" alt="Portrait of Khalid Fatur Rahman">
                     <p class="photo-tag" data-i18n="hero.based">Based in Indonesia</p>
-                </div>
-
-                <div class="tile b-now">
-                    <p class="tile-label"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.now">Currently</span></p>
-                    <p class="now-role">Freelance Fullstack Developer</p>
-                    <p class="now-org">PT JAPFA Comfeed Indonesia Tbk</p>
-                    <p class="now-work" data-i18n="hero.nowWork">Shipping VMS ONE and Floxx</p>
-                </div>
-
-                <div class="tile b-term">
-                    <div class="term-bar" aria-hidden="true">
-                        <span></span><span></span><span></span>
-                        <code>~/khalid</code>
-                    </div>
-<pre class="term" id="term"><span class="t-prompt">$</span> curl -s /api/me
-<span class="t-punc">{</span>
-  <span class="t-key">"name"</span>: <span class="t-str">"Khalid Fatur Rahman"</span>,
-  <span class="t-key">"role"</span>: <span class="t-str">"Fullstack Developer"</span>,
-  <span class="t-key">"focus"</span>: [<span class="t-str">"backend"</span>, <span class="t-str">"REST APIs"</span>, <span class="t-str">"offline sync"</span>],
-  <span class="t-key">"years_at_japfa"</span>: <span class="t-num">2</span>,
-  <span class="t-key">"degree"</span>: <span class="t-str">"S.Kom, Binus University"</span>
-<span class="t-punc">}</span></pre>
-                    <a class="term-link" href="me.json" target="_blank" rel="noopener" data-i18n="hero.json">Open raw JSON</a>
                 </div>
             </div>
         </section>
@@ -343,22 +321,25 @@
                     <h3>VMS ONE</h3>
                     <p class="pcard-meta">PT JAPFA Comfeed Indonesia Tbk · <span data-i18n="wp2.date">Feb 2026 - Present</span></p>
                     <p class="pcard-desc" data-i18n="wp2.desc">A visitor management system for recording and managing visitors.</p>
-                    <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
-                    <ul class="pcard-contrib">
-                        <li data-i18n="wp2.c1">Build and maintain the web app with Nuxt.js on the front end and NestJS on the back end.</li>
-                        <li data-i18n="wp2.c2">Set up the Jenkins and Docker CI/CD pipeline that builds and deploys every release.</li>
-                        <li data-i18n="wp2.c3">Apply the AI-Driven Development Lifecycle (AI-DLC) from planning to testing.</li>
-                    </ul>
-                    <h4 class="pcard-label" data-i18n="arch.pipeline">Delivery pipeline</h4>
-                    <figure class="flow-fig">
-                        <figcaption class="sr-only">Delivery pipeline: Jenkins builds Docker images that ship the Nuxt.js and NestJS app</figcaption>
-                        <ol class="flow">
-                            <li>Jenkins CI</li>
-                            <li>Docker</li>
-                            <li>Nuxt.js + NestJS</li>
-                        </ol>
-                    </figure>
-                    <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp2.out">Releases go out through an automated build and deploy pipeline instead of manual steps.</span></p>
+                    <div class="pcard-detail">
+                        <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
+                        <ul class="pcard-contrib">
+                            <li data-i18n="wp2.c1">Build and maintain the web app with Nuxt.js on the front end and NestJS on the back end.</li>
+                            <li data-i18n="wp2.c2">Set up the Jenkins and Docker CI/CD pipeline that builds and deploys every release.</li>
+                            <li data-i18n="wp2.c3">Apply the AI-Driven Development Lifecycle (AI-DLC) from planning to testing.</li>
+                        </ul>
+                        <h4 class="pcard-label" data-i18n="arch.pipeline">Delivery pipeline</h4>
+                        <figure class="flow-fig">
+                            <figcaption class="sr-only">Delivery pipeline: Jenkins builds Docker images that ship the Nuxt.js and NestJS app</figcaption>
+                            <ol class="flow">
+                                <li>Jenkins CI</li>
+                                <li>Docker</li>
+                                <li>Nuxt.js + NestJS</li>
+                            </ol>
+                        </figure>
+                        <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp2.out">Releases go out through an automated build and deploy pipeline instead of manual steps.</span></p>
+                    </div>
+                    <button type="button" class="link-btn pcard-open" data-i18n="proj.case">View case study</button>
                 </article>
 
                 <article class="pcard pcard-feature project reveal" id="proj-floxx" data-category="work">
@@ -374,23 +355,26 @@
                     <h3>Floxx</h3>
                     <p class="pcard-meta">PT JAPFA Comfeed Indonesia Tbk · <span data-i18n="wp1.date">Feb 2025 - Present</span></p>
                     <p class="pcard-desc" data-i18n="wp1.desc">A livestock management app with an offline mode that syncs data once devices reconnect.</p>
-                    <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
-                    <ul class="pcard-contrib">
-                        <li data-i18n="wp1.c1">Built modular backend services with Node.js and PostgreSQL.</li>
-                        <li data-i18n="wp1.c2">Used Redis to speed up the backend and helped build offline-mode data sync.</li>
-                        <li data-i18n="wp1.c3">Covered the app with Vitest unit tests, Katalon functional tests and Postman API checks.</li>
-                    </ul>
-                    <h4 class="pcard-label" data-i18n="arch.arch">Architecture</h4>
-                    <figure class="flow-fig">
-                        <figcaption class="sr-only">Architecture: offline-first app syncing to a Node.js API backed by Redis and PostgreSQL</figcaption>
-                        <ol class="flow">
-                            <li class="sync">Offline app</li>
-                            <li>Node.js API</li>
-                            <li>Redis</li>
-                            <li>PostgreSQL</li>
-                        </ol>
-                    </figure>
-                    <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp1.out">More stable releases, with fewer bugs reaching production.</span></p>
+                    <div class="pcard-detail">
+                        <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
+                        <ul class="pcard-contrib">
+                            <li data-i18n="wp1.c1">Built modular backend services with Node.js and PostgreSQL.</li>
+                            <li data-i18n="wp1.c2">Used Redis to speed up the backend and helped build offline-mode data sync.</li>
+                            <li data-i18n="wp1.c3">Covered the app with Vitest unit tests, Katalon functional tests and Postman API checks.</li>
+                        </ul>
+                        <h4 class="pcard-label" data-i18n="arch.arch">Architecture</h4>
+                        <figure class="flow-fig">
+                            <figcaption class="sr-only">Architecture: offline-first app syncing to a Node.js API backed by Redis and PostgreSQL</figcaption>
+                            <ol class="flow">
+                                <li class="sync">Offline app</li>
+                                <li>Node.js API</li>
+                                <li>Redis</li>
+                                <li>PostgreSQL</li>
+                            </ol>
+                        </figure>
+                        <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp1.out">More stable releases, with fewer bugs reaching production.</span></p>
+                    </div>
+                    <button type="button" class="link-btn pcard-open" data-i18n="proj.case">View case study</button>
                 </article>
 
                 <article class="pcard pcard-feature project reveal" id="proj-bca" data-category="work">
@@ -406,23 +390,26 @@
                     <h3>BCA H2H Finance Dashboard</h3>
                     <p class="pcard-meta">PT JAPFA Comfeed Indonesia Tbk · Feb 2025 - Feb 2026</p>
                     <p class="pcard-desc" data-i18n="wp3.desc">An internal finance dashboard that monitors BCA Host-to-Host transactions and produces automated reconciliation reports for the finance team.</p>
-                    <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
-                    <ul class="pcard-contrib">
-                        <li data-i18n="wp3.c1">Built the monitoring dashboard in Oracle APEX.</li>
-                        <li data-i18n="wp3.c2">Wrote complex SQL queries and PL/SQL blocks to retrieve, filter and process transaction data.</li>
-                        <li data-i18n="wp3.c3">Automated the reconciliation reports used by the finance team.</li>
-                    </ul>
-                    <h4 class="pcard-label" data-i18n="arch.data">Data flow</h4>
-                    <figure class="flow-fig">
-                        <figcaption class="sr-only">Architecture: BCA host-to-host data in Oracle Database, processed by PL/SQL into an APEX dashboard and reconciliation reports</figcaption>
-                        <ol class="flow">
-                            <li>BCA H2H</li>
-                            <li>Oracle DB</li>
-                            <li>PL/SQL</li>
-                            <li>APEX + Recon</li>
-                        </ol>
-                    </figure>
-                    <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp3.out">Less manual reconciliation work for the finance team.</span></p>
+                    <div class="pcard-detail">
+                        <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
+                        <ul class="pcard-contrib">
+                            <li data-i18n="wp3.c1">Built the monitoring dashboard in Oracle APEX.</li>
+                            <li data-i18n="wp3.c2">Wrote complex SQL queries and PL/SQL blocks to retrieve, filter and process transaction data.</li>
+                            <li data-i18n="wp3.c3">Automated the reconciliation reports used by the finance team.</li>
+                        </ul>
+                        <h4 class="pcard-label" data-i18n="arch.data">Data flow</h4>
+                        <figure class="flow-fig">
+                            <figcaption class="sr-only">Architecture: BCA host-to-host data in Oracle Database, processed by PL/SQL into an APEX dashboard and reconciliation reports</figcaption>
+                            <ol class="flow">
+                                <li>BCA H2H</li>
+                                <li>Oracle DB</li>
+                                <li>PL/SQL</li>
+                                <li>APEX + Recon</li>
+                            </ol>
+                        </figure>
+                        <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp3.out">Less manual reconciliation work for the finance team.</span></p>
+                    </div>
+                    <button type="button" class="link-btn pcard-open" data-i18n="proj.case">View case study</button>
                 </article>
 
                 <article class="pcard pcard-feature project reveal" id="proj-jfk" data-category="work">
@@ -438,25 +425,28 @@
                     <h3>Japfa for Kids</h3>
                     <p class="pcard-meta">PT JAPFA Comfeed Indonesia Tbk · Feb 2025 - Feb 2026</p>
                     <p class="pcard-desc" data-i18n="wp4.desc">JAPFA's CSR education platform for children that keeps data consistent when devices go back online.</p>
-                    <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
-                    <ul class="pcard-contrib">
-                        <li data-i18n="wp4.c1">Designed the ERD and PostgreSQL schema.</li>
-                        <li data-i18n="wp4.c2">Built RESTful APIs in Python (Flask) with offline sync for devices that reconnect later.</li>
-                        <li data-i18n="wp4.c3">Optimized database performance for growing usage.</li>
-                    </ul>
-                    <h4 class="pcard-label" data-i18n="arch.arch">Architecture</h4>
-                    <figure class="flow-fig">
-                        <figcaption class="sr-only">Architecture: devices syncing offline data to a Flask REST API backed by PostgreSQL</figcaption>
-                        <ol class="flow">
-                            <li class="sync">Devices</li>
-                            <li>Flask REST API</li>
-                            <li>PostgreSQL</li>
-                        </ol>
-                    </figure>
-                    <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp4.out">Data stays consistent across devices, even after they have been offline.</span></p>
+                    <div class="pcard-detail">
+                        <h4 class="pcard-label" data-i18n="proj.contrib">What I built</h4>
+                        <ul class="pcard-contrib">
+                            <li data-i18n="wp4.c1">Designed the ERD and PostgreSQL schema.</li>
+                            <li data-i18n="wp4.c2">Built RESTful APIs in Python (Flask) with offline sync for devices that reconnect later.</li>
+                            <li data-i18n="wp4.c3">Optimized database performance for growing usage.</li>
+                        </ul>
+                        <h4 class="pcard-label" data-i18n="arch.arch">Architecture</h4>
+                        <figure class="flow-fig">
+                            <figcaption class="sr-only">Architecture: devices syncing offline data to a Flask REST API backed by PostgreSQL</figcaption>
+                            <ol class="flow">
+                                <li class="sync">Devices</li>
+                                <li>Flask REST API</li>
+                                <li>PostgreSQL</li>
+                            </ol>
+                        </figure>
+                        <p class="pcard-outcome"><span class="pcard-outcome-k" data-i18n="proj.outcome">Outcome</span> <span data-i18n="wp4.out">Data stays consistent across devices, even after they have been offline.</span></p>
+                    </div>
+                    <button type="button" class="link-btn pcard-open" data-i18n="proj.case">View case study</button>
                 </article>
 
-                <article class="pcard pcard-shot project reveal" data-category="web">
+                <article class="pcard pcard-shot project reveal" id="proj-jenius" data-category="web">
                     <div class="pcard-thumb is-mockup">
                         <img src="ASSET/porto/JeniusAcademy-mockup.webp" width="1200" height="696" alt="JeniusAcademy shown on a laptop and a phone" loading="lazy">
                         <span class="pcard-chip">Web</span>
@@ -465,11 +455,14 @@
                     <div class="pcard-body">
                         <h3>JeniusAcademy</h3>
                         <p class="pcard-desc" data-i18n="p1.desc">An online learning platform for elementary to high school students and UTBK preparation, with video lessons, practice questions and progress tracking.</p>
-                        <a class="link-btn" href="https://jenius-academy-one.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        <div class="pcard-actions">
+                            <button type="button" class="link-btn pcard-open" data-i18n="proj.preview">Preview</button>
+                            <a class="link-btn" href="https://jenius-academy-one.vercel.app" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="pcard pcard-shot project reveal" data-category="web">
+                <article class="pcard pcard-shot project reveal" id="proj-rela" data-category="web">
                     <div class="pcard-thumb">
                         <img src="ASSET/porto/RelaBerbagi.webp" width="960" height="604" alt="Rela Berbagi website preview" loading="lazy">
                         <span class="pcard-chip">Web</span>
@@ -478,11 +471,14 @@
                     <div class="pcard-body">
                         <h3>Tempat Untuk Rela Berbagi</h3>
                         <p class="pcard-desc" data-i18n="p2.desc">A website that makes it easier to share resources and assistance, encouraging collaboration and mutual support in the community.</p>
-                        <a class="link-btn" href="https://fadhel-rizanda.github.io/RelaBerbagi/HTML/home.html" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        <div class="pcard-actions">
+                            <button type="button" class="link-btn pcard-open" data-i18n="proj.preview">Preview</button>
+                            <a class="link-btn" href="https://fadhel-rizanda.github.io/RelaBerbagi/HTML/home.html" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="pcard pcard-shot project reveal" data-category="web">
+                <article class="pcard pcard-shot project reveal" id="proj-water" data-category="web">
                     <div class="pcard-thumb">
                         <img src="ASSET/porto/WaterGuard.webp" width="960" height="604" alt="Water Guard website preview" loading="lazy">
                         <span class="pcard-chip">Web</span>
@@ -491,11 +487,14 @@
                     <div class="pcard-body">
                         <h3>Water Guard</h3>
                         <p class="pcard-desc" data-i18n="p3.desc">A platform for monitoring and managing water resources to promote sustainable usage and conservation.</p>
-                        <a class="link-btn" href="https://fadhel-rizanda.github.io/WaterGuard/HTML/home.html" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        <div class="pcard-actions">
+                            <button type="button" class="link-btn pcard-open" data-i18n="proj.preview">Preview</button>
+                            <a class="link-btn" href="https://fadhel-rizanda.github.io/WaterGuard/HTML/home.html" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="pcard pcard-shot project reveal" data-category="network">
+                <article class="pcard pcard-shot project reveal" id="proj-vmware" data-category="network">
                     <div class="pcard-thumb">
                         <img src="ASSET/porto/TutorialInstallVm.webp" width="960" height="544" alt="VMware tutorial video thumbnail" loading="lazy">
                         <span class="pcard-chip" data-i18n="filter.network">Networking</span>
@@ -504,11 +503,14 @@
                     <div class="pcard-body">
                         <h3>VMware Workstation Installation Tutorial</h3>
                         <p class="pcard-desc" data-i18n="p4.desc">A step-by-step video that also covers installing Linux as a guest OS.</p>
-                        <a class="link-btn" href="https://www.youtube.com/watch?v=eb1R5z0vzdk" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        <div class="pcard-actions">
+                            <button type="button" class="link-btn pcard-open" data-i18n="proj.preview">Preview</button>
+                            <a class="link-btn" href="https://www.youtube.com/watch?v=eb1R5z0vzdk" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        </div>
                     </div>
                 </article>
 
-                <article class="pcard pcard-shot project reveal" data-category="design">
+                <article class="pcard pcard-shot project reveal" id="proj-uiux" data-category="design">
                     <div class="pcard-thumb">
                         <img src="ASSET/porto/use-case-diagram.webp" width="800" height="834" alt="Use case diagram for the UI/UX competition" loading="lazy">
                         <span class="pcard-chip">UI/UX</span>
@@ -517,7 +519,10 @@
                     <div class="pcard-body">
                         <h3>System Design for UI/UX Competition</h3>
                         <p class="pcard-desc" data-i18n="p5.desc">Use case and activity diagrams that map out the app's features and flows.</p>
-                        <a class="link-btn" href="https://drive.google.com/drive/folders/1ctBTx9ZnwGIwZVI1TY7ZWEg4zdsSZaHT?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        <div class="pcard-actions">
+                            <button type="button" class="link-btn pcard-open" data-i18n="proj.preview">Preview</button>
+                            <a class="link-btn" href="https://drive.google.com/drive/folders/1ctBTx9ZnwGIwZVI1TY7ZWEg4zdsSZaHT?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="proj.view">View project</a>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -638,6 +643,16 @@
         </div>
     </footer>
 
+    <dialog class="drawer" id="proj-drawer" aria-labelledby="drawer-title">
+        <div class="drawer-bar">
+            <span class="drawer-count" id="drawer-count" aria-live="polite"></span>
+            <button type="button" class="icon-btn" id="drawer-prev" aria-label="Previous project" data-i18n-label="drawer.prev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></button>
+            <button type="button" class="icon-btn" id="drawer-next" aria-label="Next project" data-i18n-label="drawer.next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg></button>
+            <button type="button" class="icon-btn" id="drawer-close" aria-label="Close" data-i18n-label="dialog.close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+    </dialog>
+
     <dialog class="dialog" id="cert-dialog" aria-labelledby="cert-caption">
         <form method="dialog">
             <button type="submit" class="dialog-close" aria-label="Close" data-i18n-label="dialog.close">&times;</button>
@@ -662,7 +677,6 @@
             <li role="option" id="cmd-blog" aria-selected="false" data-go="#blog" data-keys="blog writing tulisan"><span class="cmdk-ico">#</span><span data-i18n="nav.blog">Blog</span></li>
             <li role="option" id="cmd-cv" aria-selected="false" data-act="cv" data-keys="cv resume download unduh"><span class="cmdk-ico">&darr;</span><span data-i18n="hero.cv">Download CV</span></li>
             <li role="option" id="cmd-email" aria-selected="false" data-act="email" data-keys="email copy salin mail contact kontak hire"><span class="cmdk-ico">@</span><span data-i18n="cmdk.email">Copy email address</span></li>
-            <li role="option" id="cmd-json" aria-selected="false" data-act="json" data-keys="api json me curl"><span class="cmdk-ico">{}</span><span data-i18n="hero.json">Open raw JSON</span></li>
             <li role="option" id="cmd-theme" aria-selected="false" data-act="theme" data-keys="theme dark light tema gelap terang"><span class="cmdk-ico">&#9680;</span><span data-i18n="cmdk.theme">Toggle theme</span></li>
             <li role="option" id="cmd-lang" aria-selected="false" data-act="lang" data-keys="language bahasa english indonesia"><span class="cmdk-ico">A</span><span data-i18n="cmdk.lang">Switch language</span></li>
             <li role="option" id="cmd-gh" aria-selected="false" data-url="https://github.com/Khalidfatur87" data-keys="github code repo"><span class="cmdk-ico">&nearr;</span>GitHub</li>

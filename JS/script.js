@@ -16,8 +16,6 @@ const translations = {
         'hero.contact': 'Hubungi saya',
         'hero.now': 'Saat ini',
         'hero.based': 'Berbasis di Indonesia',
-        'hero.nowWork': 'Mengerjakan VMS ONE dan Floxx',
-        'hero.json': 'Buka JSON mentah',
         'cmdk.input': 'Ketik perintah',
         'cmdk.email': 'Salin alamat email',
         'cmdk.theme': 'Ganti tema',
@@ -64,6 +62,11 @@ const translations = {
         'proj.eyebrow': 'Karya terbaru saya',
         'proj.title': 'Proyek',
         'proj.pro': 'Profesional',
+        'proj.case': 'Lihat studi kasus',
+        'proj.preview': 'Pratinjau',
+        'drawer.prev': 'Proyek sebelumnya',
+        'drawer.next': 'Proyek berikutnya',
+        'drawer.of': 'dari',
         'proj.nda': 'Internal · NDA',
         'proj.contrib': 'Yang saya kerjakan',
         'proj.outcome': 'Hasil',
@@ -311,6 +314,196 @@ projects.forEach((card) => {
     });
 });
 
+const drawer = document.getElementById('proj-drawer');
+const drawerBody = document.getElementById('drawer-body');
+const drawerCount = document.getElementById('drawer-count');
+const drawerPrev = document.getElementById('drawer-prev');
+const drawerNext = document.getElementById('drawer-next');
+let drawerCard = null;
+
+function visibleProjects() {
+    return [...projects].filter((card) => !card.hidden);
+}
+
+function cloneInto(target, source, selector) {
+    const node = source.querySelector(selector);
+    if (!node) {
+        return null;
+    }
+    const copy = node.cloneNode(true);
+    target.append(copy);
+    return copy;
+}
+
+function renderDrawer(card, direction) {
+    drawerCard = card;
+    drawerBody.replaceChildren();
+    const isShot = card.classList.contains('pcard-shot');
+
+    if (isShot) {
+        const img = card.querySelector('.pcard-thumb img');
+        const media = document.createElement('div');
+        media.className = 'drawer-media' + (card.querySelector('.is-mockup') ? '' : ' is-shot');
+        const big = img.cloneNode();
+        big.loading = 'eager';
+        media.append(big);
+        drawerBody.append(media);
+        const chip = cloneInto(drawerBody, card, '.pcard-chip');
+        if (chip) {
+            chip.className = 'pcard-role drawer-chip';
+        }
+    } else {
+        const hero = document.createElement('div');
+        hero.className = 'drawer-hero';
+        cloneInto(hero, card, '.pcard-icon');
+        cloneInto(hero, card, '.pcard-num');
+        drawerBody.append(hero);
+        cloneInto(drawerBody, card, '.pcard-tags');
+    }
+
+    const title = cloneInto(drawerBody, card, 'h3');
+    if (title) {
+        title.id = 'drawer-title';
+    }
+    cloneInto(drawerBody, card, '.pcard-meta');
+    cloneInto(drawerBody, card, '.pcard-desc');
+
+    const detail = card.querySelector('.pcard-detail');
+    if (detail) {
+        [...detail.children].forEach((child) => drawerBody.append(child.cloneNode(true)));
+    }
+
+    const link = card.querySelector('a.link-btn');
+    if (link) {
+        const cta = link.cloneNode(true);
+        cta.className = 'btn btn-primary drawer-cta';
+        cta.textContent = link.textContent + ' \u2197';
+        drawerBody.append(cta);
+    }
+
+    drawerBody.querySelectorAll('[id]:not(#drawer-title)').forEach((node) => node.removeAttribute('id'));
+
+    const list = visibleProjects();
+    const index = list.indexOf(card) + 1;
+    drawerCount.textContent = String(index).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+    drawerPrev.disabled = list.length < 2;
+    drawerNext.disabled = list.length < 2;
+
+    drawerBody.scrollTop = 0;
+    drawerBody.classList.remove('swap-next', 'swap-prev');
+    if (direction && !reduceMotion.matches) {
+        void drawerBody.offsetWidth;
+        drawerBody.classList.add(direction === 1 ? 'swap-next' : 'swap-prev');
+    }
+    if (history.replaceState) {
+        history.replaceState(null, '', '#' + card.id);
+    }
+}
+
+function openDrawer(card) {
+    if (typeof drawer.showModal !== 'function') {
+        card.scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+    renderDrawer(card);
+    if (!drawer.open) {
+        drawer.showModal();
+    }
+    document.getElementById('drawer-close').focus();
+}
+
+function stepDrawer(step) {
+    const list = visibleProjects();
+    if (!drawerCard || list.length < 2) {
+        return;
+    }
+    const index = (list.indexOf(drawerCard) + step + list.length) % list.length;
+    renderDrawer(list[index], step);
+}
+
+projects.forEach((card) => {
+    card.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+            return;
+        }
+        openDrawer(card);
+    });
+});
+
+drawerPrev.addEventListener('click', () => stepDrawer(-1));
+drawerNext.addEventListener('click', () => stepDrawer(1));
+document.getElementById('drawer-close').addEventListener('click', () => drawer.close());
+
+drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) {
+        drawer.close();
+    }
+});
+
+drawer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+        stepDrawer(1);
+    } else if (event.key === 'ArrowLeft') {
+        stepDrawer(-1);
+    }
+});
+
+let swipeX = null;
+drawerBody.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse') {
+        swipeX = event.clientX;
+    }
+});
+drawerBody.addEventListener('pointerup', (event) => {
+    if (swipeX === null) {
+        return;
+    }
+    const dx = event.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(dx) > 70) {
+        stepDrawer(dx < 0 ? 1 : -1);
+    }
+});
+
+drawer.addEventListener('close', () => {
+    if (drawerCard) {
+        drawerCard.querySelector('.pcard-open').focus({ preventScroll: true });
+    }
+    drawerCard = null;
+    if (history.replaceState && location.hash.startsWith('#proj-')) {
+        history.replaceState(null, '', location.pathname + location.search);
+    }
+});
+
+langToggle.addEventListener('click', () => {
+    if (drawer.open && drawerCard) {
+        renderDrawer(drawerCard);
+    }
+});
+
+document.querySelectorAll('a[href^="#proj-"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+        const card = document.querySelector(link.getAttribute('href'));
+        if (card && card.classList.contains('project')) {
+            event.preventDefault();
+            openDrawer(card);
+        }
+    });
+});
+
+function openFromHash() {
+    if (!location.hash.startsWith('#proj-')) {
+        return;
+    }
+    const card = document.getElementById(location.hash.slice(1));
+    if (card && card.classList.contains('project') && card !== drawerCard) {
+        openDrawer(card);
+    }
+}
+
+openFromHash();
+window.addEventListener('hashchange', openFromHash);
+
 const dialog = document.getElementById('cert-dialog');
 const certImg = document.getElementById('cert-img');
 const certCaption = document.getElementById('cert-caption');
@@ -345,44 +538,6 @@ document.querySelectorAll('.t-proj').forEach((link) => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
-
-const term = document.getElementById('term');
-
-if (term && !reduceMotion.matches) {
-    const walker = document.createTreeWalker(term, NodeFilter.SHOW_TEXT);
-    const pieces = [];
-    while (walker.nextNode()) {
-        pieces.push({ node: walker.currentNode, text: walker.currentNode.nodeValue });
-    }
-    pieces.forEach((piece) => {
-        piece.node.nodeValue = '';
-    });
-    term.classList.add('typing');
-
-    let index = 0;
-    let offset = 0;
-    let commandDone = false;
-    const typeNext = () => {
-        if (index >= pieces.length) {
-            setTimeout(() => term.classList.remove('typing'), 2400);
-            return;
-        }
-        const piece = pieces[index];
-        offset = Math.min(offset + (commandDone ? 3 : 1), piece.text.length);
-        piece.node.nodeValue = piece.text.slice(0, offset);
-        let pause = commandDone ? 12 : 60;
-        if (offset >= piece.text.length) {
-            if (!commandDone && piece.text.includes('\n')) {
-                commandDone = true;
-                pause = 500;
-            }
-            index += 1;
-            offset = 0;
-        }
-        setTimeout(typeNext, pause);
-    };
-    setTimeout(typeNext, 500);
-}
 
 const timeline = document.querySelector('.timeline');
 
@@ -481,8 +636,6 @@ function runCommand(item) {
     cmdk.close();
     if (action === 'cv') {
         document.querySelector('.cta .btn-primary').click();
-    } else if (action === 'json') {
-        window.open('me.json', '_blank', 'noopener');
     } else if (action === 'theme') {
         themeToggle.click();
     } else if (action === 'lang') {
