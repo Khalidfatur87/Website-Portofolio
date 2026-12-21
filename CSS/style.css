@@ -1050,20 +1050,11 @@ main {
     z-index: 2;
 }
 
-.js .pcard-shot .link-btn:not(.pcard-open)::before {
-    content: none;
-}
-
 .pcard-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.4rem;
     margin-top: auto;
-}
-
-.pcard-actions .link-btn:not(.pcard-open) {
-    position: relative;
-    z-index: 3;
 }
 
 :root:not(.js) .pcard-open {
@@ -1487,26 +1478,8 @@ main {
     line-height: 1.15;
 }
 
-.drawer-media {
-    overflow: hidden;
-    margin-bottom: 0.5rem;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background:
-        radial-gradient(70% 60% at 50% 60%, var(--glow), transparent 70%),
-        var(--surface-2);
-}
 
-.drawer-media img {
-    width: 100%;
-    max-height: 340px;
-    object-fit: contain;
-}
 
-.drawer-media.is-shot img {
-    object-fit: cover;
-    object-position: top center;
-}
 
 .drawer-hero {
     display: flex;
@@ -1528,15 +1501,7 @@ main {
     margin-top: 1.25rem;
 }
 
-.drawer-chip {
-    align-self: flex-start;
-    color: var(--accent-text);
-}
 
-.drawer-cta {
-    align-self: flex-start;
-    margin-top: 1rem;
-}
 
 .dialog {
     width: min(92vw, 960px);
