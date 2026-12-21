@@ -63,7 +63,6 @@ const translations = {
         'proj.title': 'Proyek',
         'proj.pro': 'Profesional',
         'proj.case': 'Lihat studi kasus',
-        'proj.preview': 'Pratinjau',
         'drawer.prev': 'Proyek sebelumnya',
         'drawer.next': 'Proyek berikutnya',
         'drawer.of': 'dari',
@@ -321,8 +320,10 @@ const drawerPrev = document.getElementById('drawer-prev');
 const drawerNext = document.getElementById('drawer-next');
 let drawerCard = null;
 
+const caseStudies = [...projects].filter((card) => card.querySelector('.pcard-open'));
+
 function visibleProjects() {
-    return [...projects].filter((card) => !card.hidden);
+    return caseStudies.filter((card) => !card.hidden);
 }
 
 function cloneInto(target, source, selector) {
@@ -338,28 +339,12 @@ function cloneInto(target, source, selector) {
 function renderDrawer(card, direction) {
     drawerCard = card;
     drawerBody.replaceChildren();
-    const isShot = card.classList.contains('pcard-shot');
-
-    if (isShot) {
-        const img = card.querySelector('.pcard-thumb img');
-        const media = document.createElement('div');
-        media.className = 'drawer-media' + (card.querySelector('.is-mockup') ? '' : ' is-shot');
-        const big = img.cloneNode();
-        big.loading = 'eager';
-        media.append(big);
-        drawerBody.append(media);
-        const chip = cloneInto(drawerBody, card, '.pcard-chip');
-        if (chip) {
-            chip.className = 'pcard-role drawer-chip';
-        }
-    } else {
-        const hero = document.createElement('div');
-        hero.className = 'drawer-hero';
-        cloneInto(hero, card, '.pcard-icon');
-        cloneInto(hero, card, '.pcard-num');
-        drawerBody.append(hero);
-        cloneInto(drawerBody, card, '.pcard-tags');
-    }
+    const hero = document.createElement('div');
+    hero.className = 'drawer-hero';
+    cloneInto(hero, card, '.pcard-icon');
+    cloneInto(hero, card, '.pcard-num');
+    drawerBody.append(hero);
+    cloneInto(drawerBody, card, '.pcard-tags');
 
     const title = cloneInto(drawerBody, card, 'h3');
     if (title) {
@@ -371,14 +356,6 @@ function renderDrawer(card, direction) {
     const detail = card.querySelector('.pcard-detail');
     if (detail) {
         [...detail.children].forEach((child) => drawerBody.append(child.cloneNode(true)));
-    }
-
-    const link = card.querySelector('a.link-btn');
-    if (link) {
-        const cta = link.cloneNode(true);
-        cta.className = 'btn btn-primary drawer-cta';
-        cta.textContent = link.textContent + ' \u2197';
-        drawerBody.append(cta);
     }
 
     drawerBody.querySelectorAll('[id]:not(#drawer-title)').forEach((node) => node.removeAttribute('id'));
@@ -421,7 +398,7 @@ function stepDrawer(step) {
     renderDrawer(list[index], step);
 }
 
-projects.forEach((card) => {
+caseStudies.forEach((card) => {
     card.addEventListener('click', (event) => {
         if (event.target.closest('a')) {
             return;
@@ -484,7 +461,7 @@ langToggle.addEventListener('click', () => {
 document.querySelectorAll('a[href^="#proj-"]').forEach((link) => {
     link.addEventListener('click', (event) => {
         const card = document.querySelector(link.getAttribute('href'));
-        if (card && card.classList.contains('project')) {
+        if (card && caseStudies.includes(card)) {
             event.preventDefault();
             openDrawer(card);
         }
@@ -496,7 +473,7 @@ function openFromHash() {
         return;
     }
     const card = document.getElementById(location.hash.slice(1));
-    if (card && card.classList.contains('project') && card !== drawerCard) {
+    if (card && caseStudies.includes(card) && card !== drawerCard) {
         openDrawer(card);
     }
 }
