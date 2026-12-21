@@ -537,6 +537,30 @@ document.querySelectorAll('.t-proj').forEach((link) => {
     });
 });
 
+const toTop = document.getElementById('to-top');
+let toTopTicking = false;
+
+function updateToTop() {
+    toTop.classList.toggle('show', window.scrollY > window.innerHeight * 0.6);
+    toTopTicking = false;
+}
+
+window.addEventListener('scroll', () => {
+    if (!toTopTicking) {
+        toTopTicking = true;
+        requestAnimationFrame(updateToTop);
+    }
+}, { passive: true });
+updateToTop();
+
+toTop.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    if (history.replaceState && location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+    }
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const timeline = document.querySelector('.timeline');
