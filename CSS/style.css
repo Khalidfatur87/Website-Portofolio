@@ -771,25 +771,27 @@ main {
 
 
 .edu-card .card-body {
-    position: relative;
-    padding-right: 7.5rem;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
 }
 
 .edu-logo {
-    position: absolute;
-    top: 1rem;
-    right: 1.25rem;
-    width: 96px;
-    height: auto;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #ffffff;
+    object-fit: contain;
 }
 
-.edu-logo.logo-dark,
-:root[data-theme="dark"] .edu-logo.logo-light {
-    display: none;
-}
-
-:root[data-theme="dark"] .edu-logo.logo-dark {
-    display: block;
+.edu-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
 }
 
 .pcard-kicker {
