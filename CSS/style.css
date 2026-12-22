@@ -792,6 +792,10 @@ main {
     display: block;
 }
 
+.edu-logo.edu-badge {
+    width: 56px;
+}
+
 .pcard-kicker {
     color: var(--accent-text);
     font-family: var(--mono);
