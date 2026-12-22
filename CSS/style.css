@@ -770,16 +770,15 @@ main {
 
 
 
-.edu-card .card-body {
-    position: relative;
-    padding-right: 7.5rem;
+.edu-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .edu-logo {
-    position: absolute;
-    top: 1rem;
-    right: 1.25rem;
-    width: 96px;
+    flex: none;
+    width: 64px;
     height: auto;
 }
 
@@ -793,7 +792,8 @@ main {
 }
 
 .edu-logo.edu-badge {
-    width: 56px;
+    width: 40px;
+    margin-inline: 12px;
 }
 
 .pcard-kicker {
