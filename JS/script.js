@@ -61,7 +61,6 @@ const translations = {
         'exp.view': 'Lihat sertifikat',
         'proj.eyebrow': 'Karya terbaru saya',
         'proj.title': 'Proyek',
-        'proj.pro': 'Profesional',
         'proj.case': 'Lihat studi kasus',
         'drawer.prev': 'Proyek sebelumnya',
         'drawer.next': 'Proyek berikutnya',
@@ -305,14 +304,6 @@ chips.forEach((chip) => {
     });
 });
 
-projects.forEach((card) => {
-    card.addEventListener('pointermove', (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (event.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (event.clientY - rect.top) + 'px');
-    });
-});
-
 const drawer = document.getElementById('proj-drawer');
 const drawerBody = document.getElementById('drawer-body');
 const drawerCount = document.getElementById('drawer-count');
@@ -339,11 +330,6 @@ function cloneInto(target, source, selector) {
 function renderDrawer(card, direction) {
     drawerCard = card;
     drawerBody.replaceChildren();
-    const hero = document.createElement('div');
-    hero.className = 'drawer-hero';
-    cloneInto(hero, card, '.pcard-icon');
-    cloneInto(hero, card, '.pcard-num');
-    drawerBody.append(hero);
     cloneInto(drawerBody, card, '.pcard-tags');
 
     const title = cloneInto(drawerBody, card, 'h3');
