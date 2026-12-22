@@ -770,6 +770,39 @@ main {
 
 
 
+.org-badge {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.pcard.pcard-shot .pcard-thumb .org-badge img {
+    width: 64px;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.edu-logo {
+    width: 76px;
+    height: auto;
+    margin-bottom: 0.4rem;
+    padding: 0.3rem 0.45rem;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
 .pcard-kicker {
     color: var(--accent-text);
     font-family: var(--mono);
