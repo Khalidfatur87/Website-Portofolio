@@ -1094,6 +1094,19 @@ main {
     grid-template-columns: repeat(2, 1fr);
 }
 
+.card-grid.four {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.card-grid.four .card-body h3 {
+    font-size: 1rem;
+}
+
+#experience .card-media {
+    aspect-ratio: 16 / 9;
+}
+
 .card {
     display: flex;
     flex-direction: column;
@@ -1588,6 +1601,10 @@ main {
 }
 
 @media (max-width: 860px) {
+    .card-grid.four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .hero-grid {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -1690,8 +1707,28 @@ main {
     }
 
     .card-grid,
-    .card-grid.two {
+    .card-grid.two,
+    .card-grid.four {
         grid-template-columns: 1fr;
+    }
+
+    .card-grid.four {
+        gap: 0.75rem;
+    }
+
+    .card-grid.four .card {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .card-grid.four .card-media {
+        flex: none;
+        width: 112px;
+        aspect-ratio: auto;
+    }
+
+    .card-grid.four .card-body {
+        padding: 0.9rem 1rem;
     }
 
 
