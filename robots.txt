@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://website-portofolio-amber.vercel.app/sitemap.xml
+Sitemap: https://khalidfatur.vercel.app/sitemap.xml
