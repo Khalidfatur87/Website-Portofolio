@@ -10,7 +10,7 @@ const translations = {
         'nav.education': 'Pendidikan',
         'nav.blog': 'Blog',
         'hero.hello': 'Halo, saya',
-        'hero.role': 'Fullstack Developer dan lulusan Software Engineering Binus University',
+        'hero.role': 'Fullstack Engineer dan lulusan Software Engineering Binus University',
         'hero.lead': 'Saya membangun layanan backend, RESTful API, dan dashboard internal, dari desain database hingga deployment.',
         'hero.cv': 'Unduh CV',
         'hero.contact': 'Hubungi saya',
