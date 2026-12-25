@@ -104,7 +104,7 @@ const translations = {
         'p1.desc': 'Platform belajar online untuk siswa SD hingga SMA dan persiapan UTBK, dengan video pelajaran, latihan soal, dan pelacak progres.',
         'p2.desc': 'Website yang memudahkan berbagi sumber daya dan bantuan, mendorong kolaborasi dan saling mendukung di masyarakat.',
         'p3.desc': 'Platform untuk memantau dan mengelola sumber daya air demi penggunaan yang berkelanjutan.',
-        'p4.desc': 'Video langkah demi langkah, termasuk memasang Linux sebagai guest OS.',
+        'p4.desc': 'Video langkah demi langkah, termasuk memasang Debian Linux sebagai guest OS.',
         'p5.desc': 'Use case diagram dan activity diagram yang memetakan fitur dan alur aplikasi.',
         'proj.view': 'Lihat proyek',
         'edu.eyebrow': 'Latar belakang',
