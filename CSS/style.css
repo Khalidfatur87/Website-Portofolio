@@ -713,10 +713,28 @@ main {
     background: var(--surface-2);
 }
 
+/* Satu grid per jenis kartu; grid-auto-rows: 1fr menyamakan tinggi semua kartu di grid itu. */
+.pgroups,
 .pgrid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
     gap: 1.5rem;
+}
+
+.pgrid {
+    grid-auto-rows: 1fr;
+}
+
+.pgrid-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pgrid-shot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Saat filter menyembunyikan semua kartunya, grid tidak menyisakan jarak kosong. */
+.pgrid:not(:has(> .pcard:not([hidden]))) {
+    display: none;
 }
 
 .pcard {
@@ -754,7 +772,6 @@ main {
 }
 
 .pcard-feature {
-    grid-column: span 3;
     scroll-margin-top: 90px;
     gap: 0.75rem;
     padding: 1.75rem;
@@ -898,10 +915,6 @@ main {
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-}
-
-.pcard-shot {
-    grid-column: span 2;
 }
 
 .pcard-thumb {
@@ -1590,16 +1603,6 @@ main {
     translate: none;
 }
 
-@media (min-width: 861px) {
-    .pcard-shot.pcard-wide {
-        grid-column: span 3;
-    }
-
-    .pcard-wide .pcard-thumb {
-        aspect-ratio: 21 / 9;
-    }
-}
-
 @media (max-width: 860px) {
     .card-grid.four {
         grid-template-columns: repeat(2, 1fr);
@@ -1632,12 +1635,12 @@ main {
         margin-inline: auto;
     }
 
-    .pcard-feature {
-        grid-column: span 6;
+    .pgrid-feature {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .pcard-shot {
-        grid-column: span 3;
+    .pgrid-shot {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .t-split {
@@ -1740,8 +1743,8 @@ main {
         padding: 0.8rem 0.4rem;
     }
 
-    .pcard-shot {
-        grid-column: span 6;
+    .pgrid-shot {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .pcard-feature {

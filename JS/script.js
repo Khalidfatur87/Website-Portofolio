@@ -102,7 +102,7 @@ const translations = {
         'p5.desc': 'Use case diagram dan activity diagram untuk aplikasi lomba.',
         'proj.view': 'Lihat proyek',
         'proj.code': 'Lihat kode',
-        'p6.desc': 'Aplikasi Flutter dengan backend Supabase yang sama dengan website: pelajaran, kuis, sertifikat, try-out UTBK berwaktu, dan mode offline.',
+        'p6.desc': 'Aplikasi Flutter dengan backend Supabase yang sama dan mode offline.',
         'edu.eyebrow': 'Latar belakang',
         'edu.title': 'Pendidikan dan prestasi',
         'edu.heading': 'Pendidikan',
@@ -261,17 +261,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const chips = document.querySelectorAll('.chip');
 const projects = document.querySelectorAll('#project-grid .project');
 
-function balanceShots() {
-    const shots = document.querySelectorAll('#project-grid .pcard-shot');
-    const visible = [...shots].filter((card) => !card.hidden);
-    shots.forEach((card) => card.classList.remove('pcard-wide'));
-    if (visible.length % 3 === 2) {
-        visible.slice(-2).forEach((card) => card.classList.add('pcard-wide'));
-    }
-}
-
-balanceShots();
-
 chips.forEach((chip) => {
     chip.addEventListener('click', () => {
         const filter = chip.dataset.filter;
@@ -291,7 +280,6 @@ chips.forEach((chip) => {
                 );
             }
         });
-        balanceShots();
     });
 });
 
