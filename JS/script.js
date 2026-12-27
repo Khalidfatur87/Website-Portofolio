@@ -75,7 +75,7 @@ const translations = {
         'wp1.c2': 'Menggunakan Redis untuk mempercepat backend dan membantu membangun sinkronisasi data mode offline.',
         'wp1.c3': 'Menguji aplikasi dengan unit test Vitest, functional test Katalon, dan pengecekan API dengan Postman.',
         'wp1.out': 'Rilis lebih stabil, dengan lebih sedikit bug yang lolos ke production.',
-        'wp3.c1': 'Membangun dashboard monitoring dengan Oracle APEX.',
+        'wp3.c1': 'Mengembangkan fitur riwayat laporan dan template email pada dashboard monitoring berbasis Oracle APEX.',
         'wp3.c2': 'Menulis query SQL dan blok PL/SQL kompleks untuk mengambil, menyaring, dan mengolah data transaksi.',
         'wp3.c3': 'Mengotomatiskan laporan rekonsiliasi yang dipakai tim finance.',
         'wp3.out': 'Pekerjaan rekonsiliasi manual tim finance berkurang.',
