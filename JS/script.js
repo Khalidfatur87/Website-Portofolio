@@ -102,7 +102,7 @@ const translations = {
         'p5.desc': 'Use case diagram dan activity diagram untuk aplikasi lomba.',
         'proj.view': 'Lihat proyek',
         'proj.code': 'Lihat kode',
-        'proj.apk': 'Unduh APK',
+        'proj.apk': 'Minta APK',
         'p6.desc': 'Aplikasi Flutter dengan backend Supabase yang sama dan mode offline.',
         'edu.eyebrow': 'Latar belakang',
         'edu.title': 'Pendidikan dan prestasi',
