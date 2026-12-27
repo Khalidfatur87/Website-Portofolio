@@ -97,7 +97,7 @@ const translations = {
         'p1.desc': 'Platform belajar online untuk pelajaran sekolah dan persiapan UTBK.',
         'p2.desc': 'Website untuk berbagi sumber daya dan bantuan di masyarakat.',
         'p3.desc': 'Platform pemantauan sumber daya air.',
-        'p4.desc': 'Video panduan instalasi VMware dan Linux sebagai guest OS.',
+        'p4.desc': 'Video panduan instalasi VMware dan Debian Linux sebagai guest OS.',
         'p5.desc': 'Use case diagram dan activity diagram untuk aplikasi lomba.',
         'proj.view': 'Lihat proyek',
         'edu.eyebrow': 'Latar belakang',
