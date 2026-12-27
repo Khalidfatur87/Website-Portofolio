@@ -991,6 +991,16 @@ main {
     z-index: 2;
 }
 
+/* Tautan kedua di kartu: berada di atas area klik kartu dan tidak ikut melebar. */
+.pcard-shot .link-extra {
+    position: relative;
+    z-index: 3;
+}
+
+.pcard-shot .link-extra::before {
+    content: none;
+}
+
 .pcard-actions {
     display: flex;
     flex-wrap: wrap;
